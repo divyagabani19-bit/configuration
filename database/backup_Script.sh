@@ -1,12 +1,16 @@
-
 #!/bin/bash
 PG_HOST="localhost"
 PG_PORT=5432
 DB_USER="postgres"
 DB_NAME="ecom_project"
 
-# Here $HOME = root directory(~/ OR /home/username/)
-BACKUP_DIR="$HOME/PostgresDB/pg_backups"
+# Here $HOME = root user directory(~/ OR /home/username/) &&&& postgres user (/var/lib/postgresql/)
+
+#BACKUP_DIR="$HOME/backups/postgresql"
+#Run as postgres user
+#BACKUP_DIR="/home/xrstudio/backups/postgresql"
+# Run as xrstudio user
+BACKUP_DIR="/home/xrstudio/Divya_work/MyProjects/Backups"
 BACKUP_DATE="$(date +%Y_%m_%d)"
 BACKUP_FILE="${BACKUP_DIR}/${DB_NAME}_backup_${BACKUP_DATE}.sql"
 
@@ -30,8 +34,8 @@ fi
 
 
 
-# Define the age threshold in days (e.g., +1 for older than 1 day)
-DAYS_OLD="+1"
+# Define the age threshold in days (e.g., -mtime 0 → modified within last 24 hours	-mtime +0 → modified before last 24 hours  -mtime +1 → older than 2 days (48+ hours approx)
+DAYS_OLD="+7"
 FILE_PATTERN="*.sql"
 # Use find to locate and delete files older than the specified age
 #find "$BACKUP_DIR" -type f -mtime $DAYS_OLD -exec rm -f {} \;
