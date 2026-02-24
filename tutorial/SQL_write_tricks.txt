@@ -1,0 +1,38 @@
+Brilliant : platform interactive course for maths science computer science ,tool for data analytic
+
+Important tricks for best SQL writer.
+Video : https://www.youtube.com/watch?v=p5PKnqGyDaE&list=PLavw5C92dz9Ef4E-1Zi9KfCTXS_IN8gXZ&index=21
+
+1. How to format SQL so it’s easy to read and maintain
+2. Why SELECT * is a bad idea in production
+3. How CTEs make complex queries easier to understand
+4. When to use joins vs subqueries
+5. How to write filters that actually use your indexes
+6. Using DISTINCT the right way (and not to hide bad joins)
+7. The real difference between COUNT(*) and COUNT(column) with NULLs
+
+Recursive Query:
+https://www.youtube.com/watch?v=7hZYh9qXxe4&list=PLavw5C92dz9GbmgiW4TWVnxhjMFOIf0Q7&index=3
+
+Used with recusive table for doing same process several time.
+
+Materialized View concepe : https://www.youtube.com/watch?v=WzkBZ0byoYE&list=PLavw5C92dz9GbmgiW4TWVnxhjMFOIf0Q7&index=4
+
+Create report table would get updated monthly but report table must be used by multiple users and execute data of report several times in a day on that case create materialized view that was run query and stored data at creation time by once 
+But we have to refresh materialized view by end of the day for update stored data.
+
+Diff :: View and Materialized View 
+		View is only stored SQL Query which used for fetch data 
+		Materialized View  is stored SQL Query and fetched data also.
+		
+		
+Diff :: Function and Stored Procedure
+		Function 										Procedure
+		Do calculation									Modify data on based of calculation
+		read only and not use DML on permanent table.  Read n modify DDL and DML operation
+		Not call Procedure in it						Call function in it
+		Every time compiled								Compiled once
+		
+		
+		
+Use SQL query script at Database/pgadmin/local_db.sql

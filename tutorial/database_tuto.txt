@@ -1,0 +1,151 @@
+    Database:
+    Organized , collection of structured data , designed for efficient storage, management of information.
+Use : Organization (manageable) , Efficiency(Quick Access,Updates, and analysis) , 
+    Security(Control access,Protects information) , scalability(handles grow data volumes)
+
+Key components:
+    Data(Raw facts,no,images,text)
+    DBMS(Software (MySQL,PostgreSQL) Manage database,Allow user and interact it)
+    schema(blueprint defining structure(table,field and relationship))
+    Table(row(record),Column(attributes/fields))
+    SQL(Querying and manipulating data)
+
+Table:
+    Collection of related data
+    Elements:
+        Data Types : int, varchar, char, date
+        Primary Key(unique identifier of each row)
+        Rows,Tuples,records
+        Columns,fields,attributes
+        Foreign Key(refer to Primary key of another table,relationship between table)
+    Organization , Relationship(Connect table through key) , Data integrity(Constraints(NOT NULL or UNIQUE)) 
+    Management(SQL used for create,insert,update,delete)
+
+DBMS(Database Management System):
+    defining data ,storage,manipulation(CRUD: create,Read,Update,delete)
+  
+    Types:
+        Relational database(SQL) : Use table with relationship(key) for structured data (MySQL,PostgreSQL)
+        Non-Relational(No-SQL) : Unstructured data(documents,graph,key-value)(MongoDB)
+        Columnar Database : Store data by Column,Optimizing analytical queries
+        Vector Database : Store data as numerical embeddings.
+        Cloud database : Hosted on cloud platforms, High scalability , accessibility (Amazon RDS)
+        Distributed/network database : Located along multiple physical site or network
+        Hierarchical: Organizes data in tree like structure(IBM IIM)
+
+SQL(Structured Query Language):        
+    Request for data and instruction to perform action on data RDBMS.
+    Types :
+        DQL(Data Query) : Retrieving data (SELECT)
+        DML(Data manipulation) : INSERT,UPDATE,DELETE
+        DDL(Data Definition) : Define or modify (CREATE TABLE,ALTER TABLE,DROP TABLE)
+        DCL(Data Control)   : Control user access and permission (GRANT , REVOKE)
+        TCL(Transaction Control) : Manage Transaction and ensure data consistency(COMMIT , ROLLBACK)
+        Order Results(Sort set by column) : ORDER BY ASC,DESC
+        Aggregate data(Group row with same values and perform calculation) : GROUP BY()
+
+
+PostgreSQL : ORDBMS(Object , Related) ,Supports both SQL(Relational) , JSON(Non-Relational)
+    DataTypes : Numeric (int,decimal,real,serial), Monetary ,character (varchar(n),char(n),text), binary(bytea)
+                Date/Time ,Boolean , Bit String, Text search(tsvector,tsquery),UUID , XML , JSON, Object identifier,
+                Enumerated(enum): To be created using CREATE TYPE.
+                                 Like CREATE TYPE dir AS ENUM ('North','South','East','West')
+                Geometric : Two Dimensional (Point ,line, box, path, circle)
+                Network: IPv4,IPv6 and MAC(cidr,inet,macaddr)
+                Array : variable length and multidimensional array(integer[],ARRAY[n],)
+                    Insert value : enclosing element value within curly braces and separate by comma
+                                Like VALUES(Manisha , {2000,4000,5000,7000},{{FD,MF},FD,Property})
+                    Accessing Array : Whose savings are more in second quarter than forth quarter.
+                                Like WHERE saving_per_quarter[2] > saving_per_quarter[4]
+                    Modifying Array : SET saving_per_quarter='{25000,75000,45000}'  Or SET saving_per_quarter = ARRAY[25000,75000,45000]
+                    Searching Array : Size of array known Like WHERE saving_per_quarter[1] = 1000 OR saving_per_quarter[2] = 1000
+                                      Size is not known Like   WHERE 1000 = ANY(saving_per_quarter)
+                Composite : List of field names and data types i.e. structure of row Or record of Table
+                                Like CREATE TYPE inventory_item AS (name text, price numeric); CREATE TABLE on_hand(item inventory_item, count integer);
+                            Inserted as a literal constant enclosing values within parentheses and separate by commas
+                                Like INSERT INTO on_hand VALUES(ROW('fuzzy dice',1.99),1000);
+                            Access a field of composite type by use dot followed by field name.
+                                Like SELECT (item).name FROM on_hand WHERE (item).price > 9.99  And  SELECT (on_hand.item).name FROM (on_hand.item).price > 9.99
+                Range : Support inclusive[] and exclusive(),
+                Pseudo : Not used as column data type , Used for function's argument or result type(any,anyelement,anyarray,anyenum,void)
+    Operators :
+            Arithmetic , comparison , Logical , Bit String 
+    Expression :
+            Values ,Operators and function evaluate a value.(WHERE [CONDITION | EXPRESSION])
+            Boolean :
+                    WHERE SINGLE VALUE MATCHING EXPRESSION Like SELECT * FROM COMPANY WHERE SALARY = 1000;
+            Numeric :
+                    SELECT numeric_expression  as OPERATION_NAME[FROM table_name WHERE CONDITION] Like SELECT (15+6) AS ADDITION
+            Date : SELECT CURRENT_TIMESTAMP
+
+    Database:
+        CREATE DATABASE dbname : create database
+        ALTER DATABASE name ACTION: rename,change owner
+            Change name : ALTER DATABASE old_name RENAME TO new_name
+            Transfer ownership :ALTER DATABASE db_name OWNER TO new_owner
+                        While transferring the ownership, If database exists,use current name 
+                                                        If not exists , create a ROLE first
+        DROP DATABASE [IF EXISTS] name : delete database
+        Loading database : loading database from backup or external source
+        SELECT database
+        SHOW database
+    Query :
+        SELECT * FROM table_name
+        CREATE TABLE table_name(column1 datatype,PRIMARY KEY)
+        INSERT INTO table_name(columns) VALUES(value)
+        UPDATE table_name SET column = value WHERE [condition] ;; WHERE is optional
+        DELETE FROM table_name WHERE [condition]
+        ALTER TABLE : modify column
+            ALTER TABLE table_name ADD col_name datatype
+            ALTER TABLE table_name DROP COLUMN col_name
+            ALTER TABLE table_name ALTER COLUMN col_name TYPE datatype
+            ALTER TABLE table_name MODIFY col_name datatype NOT NULL
+            ADD UNIQUE CONSTRAINT
+            ADD CHECK CONSTRAINT
+            ADD PRIMARY KEY
+            DROP CONSTRAINT
+            DROP PRIMARY KEY
+        WHERE : Use specify condition while fetching data
+        ORDER BY : sorting data by ascending or descending based on one or more column
+        GROUP BY : Collaboration with SELECT statement to group rows in table which have identical data
+        HAVING : pick out particular row where function meets condition
+            SELECT FROM WHERE GROUP BY HAVING ORDER BY
+        DISTINCT keyword : Eliminate all duplicate record
+        LIMIT clause : used to limit data amount returned by SELECT
+            SELECT FROM LIMIT [no of rows] OFFSET [row num] , OFFSET is optional
+        LIKE clause : match text value against pattern using wildcard(%,_)
+            SELECT FROM table_name WHERE column LIKE '_XXXX%'
+        WITH clause
+        AND & OR clause
+        DROP TABLE
+        UPSERT : UPDATE (Existing row if conflict)and INSERT(new row if no conflict)
+        TRUNCATE TABLE : delete data from the existing table 
+        
+    Schema : named collection of table
+        CREATE SCHEMA name
+        CREATE TABLE myschema.mytable();
+        DROP SCHEMA
+    JOINS :combine record from  two or more table
+     
+         
+
+
+DBMS Topics:
+    Data Types
+    Data tablesIndexes, 
+    Database Keys
+    Normalizations
+    Data Table Join
+    SQL Queries
+    Sub Queries 
+    DB Backup/ Recovery
+    Database Triggers, Functions, Procedures -> Less Likely used in practical projects
+
+
+DBMS :      
+Entity Relationship model : conceptual model for designing database to represent a real world data using entities,attributes,relationship
+
+
+
+               
+

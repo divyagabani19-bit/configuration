@@ -1,0 +1,13 @@
+PostgreSQL
+
+// TODO ERROR: Why get ERROR for product_id must mention in group or aggregate fun
+SELECT count(1) , product_id
+FROM Products
+WHERE product_name = 'Laptop' AND stock_quantity >= 1;
+
+//TODO
+Diff of Function and stored proceure 
+GeeksForgeek(https://www.geeksforgeeks.org/computer-science-fundamentals/difference-between-function-and-procedure/)
+
+
+

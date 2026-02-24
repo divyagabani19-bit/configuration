@@ -1,0 +1,13 @@
+const jsonData = '{ "name": "John", "age": 30, "city": "New York" }';
+console.log(jsonData);
+const obj = JSON.parse(jsonData);
+console.log(obj);
+console.log(obj.name);
+
+const user = {
+  name: "Alice",
+  age: 25,
+  city: "Los Angeles"
+};
+const userJson = JSON.stringify(user);
+console.log(userJson);

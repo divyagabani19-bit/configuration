@@ -1,0 +1,49 @@
+// Java code rules by Hiren bhai
+
+Add custom formatter which do auto format on save. 		(chat GPT :- Eclipse configuration)
+Start project as system service.				(chat GPt :- CMD Spring Boot Project)
+First create not guessable password (e.g database password)
+Backup and Restore database
+Backup Sync with gdrive(:name),190795(:token)
+
+
+
+// Tips notes during tutorial session
+Java tutorial from simplilearn
+http://youtube.com/playlist?list=PLEiEAq2VkUUKgly9dVxyTi_gXFMX5MPfR
+
+
+Java OOP
+Abstraction   Hiding internal data (Abstract to class by extend)
+				
+Encapsulation binding variable and method into one shiled which not used by other class(private variables)
+Polymorphisum Overloading (same method name with diff argument and diff body
+			  Overridding (same method name declare in super class but diff body in child class)
+inheritance   Superclass and child class use Extends keyword(make super class properties protected access by child class)
+interface	  100% abstraction no constructor,just instruction method declaration.
+				multiple inheritance(one class have two interface) (interface to class implements keyword)
+
+Add Project lombok to current java_project
+https://www.youtube.com/watch?v=745W-dng3wk
+
+see Project from JAVA/Eclipse/Student (Just add lombok lib to build path)
+
+see Project from JAVA/Eclipse/inheritance
+
+Use of all annotation
+https://www.youtube.com/watch?v=67X5PdWwY6M
+
+Use of builder
+https://www.youtube.com/watch?v=FPeOxVtpHDA
+
+See Project from JAVA/Eclipse/Encapsulation2
+
+All powerful Annotation
+https://www.youtube.com/watch?v=4AvlDD-Z3z4
+
+see Project from JAVA/Eclipse/ProjectLombok
+Add slf4j_api_2.0.17.jar  & slf4j_simple_2.0.27.jar foruse @slf4j annotation add this into classPath for non modular project
+
+
+java multithreading two case : case 1 -> Use extend from thread
+								case 2 -> Use implements from Runnable(Don't support multiple inheritance so use class extends class implements Runnable)
