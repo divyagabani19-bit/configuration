@@ -7,6 +7,20 @@ Backup and Restore database
 Backup Sync with gdrive(:name),190795(:token)
 
 
+// Follow table for class type
+
+Type		Purpose			Annotation Needed?	Used For
+POJO		General class		❌ No			Anywhere
+JavaBean	Framework-friendly POJO	❌ No			Data binding
+DTO		Data transfer		❌ No			API communication
+Entity		Database mapping	✅ Yes (@Entity)	Database
+
+Type	Use Lombok?	Recommended Annotations
+POJO	✅ Yes	@Getter @Setter
+JavaBean	✅ Yes	@Getter @Setter @NoArgsConstructor
+DTO	✅ Yes (Best)	@Data or @Getter/@Setter + @Builder
+Entity	⚠ Carefully	@Getter @Setter only
+
 
 // Tips notes during tutorial session
 Java tutorial from simplilearn
